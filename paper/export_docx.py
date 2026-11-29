@@ -246,7 +246,7 @@ def before(text, style, bold_label=None, sup=None):
 before("Date of publication xxxx 00, 0000, date of current version xxxx 00, 0000.", "DOP")
 before("Digital Object Identifier 10.1109/ACCESS.2024.Doi Number", "DOI")
 before(plain(title), "Paper Title")
-before("SANDANAYAKAGE JANINDU INDIRA SANDANAYAKA1, MANINDA EDIRISOORIYA1, ACHALA APONSO1, AND ADHISHA GAMMANPILA1", "AU")
+before("SANDANAYAKAGE JANINDU INDIRA SANDANAYAKA1, ADHISHA GAMMANPILA1, ACHALA APONSO1, AND MANINDA EDIRISOORIYA1", "AU")
 before("1Informatics Institute of Technology, Colombo, Sri Lanka, in collaboration with the University of Westminster, London, U.K.", "PI")
 before("Corresponding author: S. J. I. Sandanayaka (e-mail: janindu.20232270@iit.ac.lk).", "PI")
 before("This work did not receive any specific funding.", "footnote text")
@@ -254,7 +254,7 @@ before(plain(abstract), "Abstract", bold_label="ABSTRACT")
 last_front = before(plain(keywords), "IT", bold_label="INDEX TERMS")
 # superscript affiliation markers
 au = D.paragraphs[3]; au.clear()
-for txt, sup in (("SANDANAYAKAGE JANINDU INDIRA SANDANAYAKA", False), ("1", True), (", MANINDA EDIRISOORIYA", False), ("1", True), (", ACHALA APONSO", False), ("1", True), (", AND ADHISHA GAMMANPILA", False), ("1", True)):
+for txt, sup in (("SANDANAYAKAGE JANINDU INDIRA SANDANAYAKA", False), ("1", True), (", ADHISHA GAMMANPILA", False), ("1", True), (", ACHALA APONSO", False), ("1", True), (", AND MANINDA EDIRISOORIYA", False), ("1", True)):
     r = au.add_run(txt); r.font.superscript = sup
 pi = D.paragraphs[4]; pi.clear()
 r = pi.add_run("1"); r.font.superscript = True
@@ -268,8 +268,20 @@ old = body_el.find(qn("w:sectPr"))
 body_el.replace(old, copy.deepcopy(tpl_sect[1]))
 
 # author biographies (after the references), in the template's AU_Bios style with the name in bold capitals
-for name, text in re.findall(r"\\begin\{IEEEbiography(?:nophoto)?\}(?:\[[^\]]*\])?\{([^}]*)\}(.*?)\\end\{IEEEbiography(?:nophoto)?\}", tex, re.S):
+for opt, name, text in re.findall(r"\\begin\{IEEEbiography(?:nophoto)?\}(\[\{.*?\}\])?\{([^}]*)\}(.*?)\\end\{IEEEbiography(?:nophoto)?\}", tex, re.S):
+    photo = re.search(r"\\includegraphics(?:\[[^\]]*\])?\{([^}]*)\}", opt or "")
+    if photo and (HERE / photo.group(1)).exists():
+        from docx.shared import Inches
+        from docx.enum.text import WD_LINE_SPACING
+        pp = D.add_paragraph(style=D.styles["AU_Bios"])
+        pp.paragraph_format.line_spacing_rule = WD_LINE_SPACING.SINGLE
+        pp.add_run().add_picture(str(HERE / photo.group(1)), width=Inches(1.0))
+        from docx.shared import Pt
+        pp.paragraph_format.space_after = Pt(2)
+        pp.paragraph_format.space_before = Pt(12)
     bp = D.add_paragraph(style=D.styles["AU_Bios"])
+    if photo:
+        bp.paragraph_format.space_before = Pt(2)
     bp.add_run(plain(name).upper() + " ").bold = True
     bp.add_run(" ".join(plain(text).split()))
 

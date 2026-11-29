@@ -21,10 +21,10 @@
 \history{Date of publication xxxx 00, 0000, date of current version xxxx 00, 0000.}
 \doi{10.1109/ACCESS.2024.0429000}
 
-\title{Why Quantum Reservoirs Do Not Improve Intraday Commodity Volatility Forecasts: A Memory Mismatch Confirmed in a Publicly Pre-Registered Held-Out Test}
+\title{Memory Limits Quantum Reservoir Forecasts of Intraday Commodity Volatility: Evidence From a Publicly Pre-Registered Held-Out Test}
 
 \author{\uppercase{Sandanayakage Janindu Indira Sandanayaka}\authorrefmark{1},
-\uppercase{Maninda Edirisooriya}\authorrefmark{1}, \uppercase{Achala Aponso}\authorrefmark{1}, AND \uppercase{Adhisha Gammanpila}\authorrefmark{1}}
+\uppercase{Adhisha Gammanpila}\authorrefmark{1}, \uppercase{Achala Aponso}\authorrefmark{1}, AND \uppercase{Maninda Edirisooriya}\authorrefmark{1}}
 
 \address[1]{Informatics Institute of Technology, Colombo, Sri Lanka, in collaboration with the University of Westminster, London, U.K. (e-mail: janindu.20232270@iit.ac.lk)}
 
@@ -37,7 +37,7 @@
 \corresp{Corresponding author: S. J. I. Sandanayaka (e-mail: janindu.20232270@iit.ac.lk).}
 
 \begin{abstract}
-Quantum reservoir computers have been reported to beat classical volatility forecasts, but it is unclear when such an advantage is possible. We compare two quantum reservoirs of a published design with tuned classical reservoirs, recurrent neural networks, the heterogeneous autoregressive model and a 200-lag linear model on the realized volatility of copper futures sampled every 5, 15 and 60 minutes from 2013 to 2026. No quantum reservoir improves on the strong classical models by more than 3\%, and at 15 and 60 minutes they are 1.5\% to 2.8\% worse than the linear model. The reason is a memory mismatch: the reservoirs keep 90\% of their linear memory within 5 to 8 steps, while the signal left in copper volatility after the autoregressive benchmark lies 50 to 200 steps back. On synthetic data, a quantum reservoir gains only when it is the circuit that generated the data. We then publicly registered three predictions before obtaining the minute-level gold and silver data, and tested them once. All three held: no quantum edge in 24 comparisons, the remaining signal beyond the reservoirs' memory in all six market and frequency cells, and no information beyond a classical reservoir of the same memory in all six. Finally, we show that ordinary evaluation choices, made after seeing test results, can turn the copper result into an apparent quantum advantage of nearly 20\%, whereas choosing the same options at random does not. For these reservoirs and data, matching memory to the data matters more than quantum design.
+Quantum reservoir computers have been reported to beat classical volatility forecasts, but it is unclear when such an advantage is possible. We compare two quantum reservoirs of a published design with tuned classical reservoirs, recurrent neural networks, the heterogeneous autoregressive model and a 200-lag linear model on the realized volatility of copper futures sampled every 5, 15 and 60 minutes from 2013 to 2026. No quantum reservoir improves on the strong classical models by more than 3\%, and at 15 and 60 minutes they are 1.5\% to 2.8\% worse than the linear model. Evidence points to a memory mismatch: the reservoirs keep 90\% of their linear memory within 5 to 8 steps, while the signal left in copper volatility after the autoregressive benchmark lies 50 to 200 steps back. On synthetic data, a quantum reservoir gains only when it is the circuit that generated the data. We then publicly registered three predictions before obtaining the minute-level gold and silver data, and tested them once. All three held: no quantum edge in 24 comparisons, the remaining signal beyond the reservoirs' memory in all six market and frequency cells, and no information beyond a classical reservoir of the same memory in all six. Finally, we show that ordinary evaluation choices, made after seeing test results, can turn the copper result into an apparent quantum advantage of nearly 20\%, whereas choosing the same options at random does not. For these reservoirs and data, matching memory to the data matters more than quantum design.
 \end{abstract}
 
 \begin{keywords}
@@ -573,7 +573,7 @@ These choices are common. We assembled QML papers that forecast a time series an
 \label{sec:discussion}
 
 \subsection{Memory, Not Quantumness, Limits These Reservoirs}
-The quantum reservoirs fail on copper for a reason that does not depend on quantum effects: they forget the past within a few steps, and the information that a forecaster can still use after HAR lies hundreds of steps back. A linear model that reads those lags directly does better, and a classical reservoir of the same memory adds as much information in combination as the quantum one. The positive control shows that a quantum reservoir can gain only when it is the very circuit that produced the data, and then by less than 4\%. The held-out test confirms all of this on two assets whose minute-level data the authors had not loaded. For volatility forecasting, matching a model's memory to the data's lag structure is the first requirement; a quantum design is worth testing only if its memory meets it.
+Our evidence indicates that the quantum reservoirs fall short on copper for a reason that does not depend on quantum effects: they forget the past within a few steps, and the information that a forecaster can still use after HAR lies hundreds of steps back. This is an explanation supported by the memory, lag and twin analyses, not a proof that no other factor contributes. A linear model that reads those lags directly does better, and a classical reservoir of the same memory adds as much information in combination as the quantum one. The positive control shows that a quantum reservoir can gain only when it is the very circuit that produced the data, and then by less than 4\%. The held-out test gave results consistent with this account on two assets whose minute-level data the authors had not loaded. For volatility forecasting, matching a model's memory to the data's lag structure is the first requirement; a quantum design is worth testing only if its memory meets it.
 
 \subsection{What Would a Useful Quantum Reservoir Need?}
 The lag probe sets a concrete target. At 5 minutes, 200 bins cover about 17 hours of trading; at 15 minutes, about two trading days; and at 60 minutes, $K^*=50$ covers about two days. The tuned echo state network reaches 32 steps, and the quantum reservoirs 5 to 8. A quantum reservoir that is to compete must therefore keep information for tens to hundreds of steps while still adding a nonlinear transformation that a linear model cannot supply. Several designs could lengthen memory: encoding several lagged inputs at once on separate qubits, resetting fewer qubits per step or resetting them only partially, feeding measured outputs back as inputs, and tuning dissipation to the time scale of the data. The combination test (R3) adds a second requirement: whatever such a reservoir computes must carry information that a same-memory classical reservoir does not, because on gold and silver the quantum and classical reservoirs added the same amount to the linear model. A practical design would therefore pair a long-lag linear component with a quantum reservoir and test the reservoir's contribution against a classical twin of equal memory.
@@ -582,7 +582,7 @@ The lag probe sets a concrete target. At 5 minutes, 200 bins cover about 17 hour
 The same copper forecasts can be presented as a 20\% quantum advantage by choosing, after seeing test results, the loss, the test year, the frequency, the seeds and the quantum model. These choices appear in most published QML forecasting papers we coded. Claims of quantum advantage should state these choices in advance, compare against a strong linear benchmark and a same-memory classical reservoir, and, where possible, be confirmed on data that the authors have not examined.
 
 \subsection{Relation to the Companion Audit}
-The companion audit \cite{companion} examined one published claim on its authors' monthly data and found that the reported edge depended on choices that coincide with the test period. The present study reaches a consistent conclusion from the opposite direction: it starts from a sound protocol on new, high-frequency data, explains the absence of an edge by a measurable property of the models, and confirms that explanation on data the authors had not loaded. Together, the two studies suggest that the evidence for quantum advantage in volatility forecasting is weaker than the published claims imply.
+The companion audit \cite{companion} examined one published claim on its authors' monthly data and found that robust superiority was not established once choices that coincide with the test period were made on validation data, although modest point gains remained. The present study reaches a consistent conclusion from the opposite direction: it starts from a sound protocol on new, high-frequency data, offers a measurable property of the models as the explanation for the absence of an edge, and tests that explanation on data the authors had not loaded. Together, the two studies suggest that the evidence for quantum advantage in volatility forecasting is weaker than the published claims imply.
 
 \subsection{Practical Checklist}
 Table~\ref{tab:checklist} lists the checks we recommend for any claim that a quantum model forecasts financial time series better than classical ones, with the evidence from this study that motivates each.
@@ -613,7 +613,7 @@ The held-out assets are two metals from the same exchange; gold and silver had b
 
 \section{Conclusion}
 \label{sec:conclusion}
-On intraday copper volatility, two published quantum reservoir designs do not beat strong classical models or a 200-lag linear model, because their memory is far shorter than the lags at which the remaining signal lies. Three predictions derived from this result were registered publicly and all held on held-out gold and silver data. Evaluation choices made after seeing test results can still make the reservoirs look up to 20\% better, which is why such claims need fixed protocols, strong linear and same-memory baselines, and held-out confirmation. Future work should test quantum reservoirs whose memory is designed to reach long lags, for example with feedback or dissipation tuned to the data, and should test them on hardware.
+On intraday copper volatility, two published quantum reservoir designs do not beat strong classical models or a 200-lag linear model, and the evidence points to the cause: their memory is far shorter than the lags at which the remaining signal lies. Three predictions derived from this result were registered publicly and all held on held-out gold and silver data. These results concern two small, noiselessly simulated designs and three metals; they do not show that no quantum reservoir can help. Evaluation choices made after seeing test results can still make the reservoirs look up to 20\% better, which is why such claims need fixed protocols, strong linear and same-memory baselines, and held-out confirmation. Future work should test quantum reservoirs whose memory is designed to reach long lags, for example with feedback or dissipation tuned to the data, and should test them on hardware.
 
 \section*{Data and Code Availability}
 The pre-registration of the held-out test, with SHA-256 hashes of every script, its addenda and its results, is public at doi:10.17605/OSF.IO/YJ6W4. Code, registration files with their hashes, and aggregate reports: \url{https://github.com/Janindu2204/qrc-commodity-memory}, archived as release v1.0 (commit 9b8cc8b) on Zenodo, doi: 10.5281/zenodo.24444166. The Databento market data are licensed and cannot be redistributed, and neither are forecasts derived from them; the repository includes scripts that rebuild every dataset from a licensed download. Daily series were downloaded from the Yahoo Finance chart interface.
@@ -644,7 +644,7 @@ The authors declare no competing interests.
 \textit{Combination test (R3).} Each combination is $(1-w)\hat{x}^{\mathrm{LIN200}}+w\,\hat{x}^{Q}$ with $w\in\{0,0.05,\dots,1\}$ chosen by squared error on the previous test year; the margins are $\pm0.25\%$ at 5 minutes and $\pm0.5\%$ at 15 and 60 minutes, with 90\% Newey-West intervals.
 
 \section*{Acknowledgment}
-The authors used Claude (Anthropic), through the Claude Code tool (November 2026), as an assistant throughout this work. It drafted the analysis and simulation code, the registration files, the figure scripts and first drafts of all sections of the manuscript; it assisted with literature searches and reference checks against Crossref and arXiv; and an instance of it performed the full-text coding of the 52 papers in Fig.~\ref{fig:prev}. All study design decisions, registrations and interpretations were reviewed and approved by the authors. The authors reviewed all code, results, references and text, and take full responsibility for the content of this article.
+The authors used Claude (Anthropic), through the Claude Code tool (November 2026), as an assistant throughout this work. In line with IEEE policy on AI-generated content: it drafted the analysis and simulation code, the registration files and the figure scripts; it generated first drafts of the text of every section (Sections I--IX and the appendices), which the authors then revised; it assisted with literature searches and reference checks against Crossref and arXiv; and an instance of it performed the full-text coding of the 52 papers in Fig.~\ref{fig:prev}. All study design decisions, registrations and interpretations were reviewed and approved by the authors. The authors reviewed all code, results, references and text, and take full responsibility for the content of this article.
 
 \begin{thebibliography}{00}
 
@@ -668,7 +668,7 @@ The authors used Claude (Anthropic), through the Claude Code tool (November 2026
 
 \bibitem{domingo2026}L. Domingo, M. Grande, G. Carlo, F. Borondo, and J. Borondo, ``Optimal quantum reservoir computing for market forecasting: An application to fight food price crises,'' \emph{Eng. Appl. Artif. Intell.}, vol. 182, 2026, Art. no. 115854, doi: 10.1016/j.engappai.2026.115854.
 
-\bibitem{companion}S. J. I. Sandanayaka, M. Edirisooriya, A. Aponso, and A. Gammanpila, ``Does a quantum reservoir computing advantage in volatility forecasting survive honest evaluation? A pre-registered audit,'' manuscript, 2026. Code and data: doi: 10.5281/zenodo.24444274.
+\bibitem{companion}S. J. I. Sandanayaka, A. Gammanpila, A. Aponso, and M. Edirisooriya, ``Auditing quantum reservoir computing for realized volatility forecasting,'' manuscript, 2026. Code and data: doi: 10.5281/zenodo.24444274.
 
 \bibitem{martinezpena2023}R. Mart\'inez-Pe\~na and J.-P. Ortega, ``Quantum reservoir computing in finite dimensions,'' \emph{Phys. Rev. E}, vol. 107, no. 3, 2023, Art. no. 035306, doi: 10.1103/PhysRevE.107.035306.
 
@@ -716,9 +716,26 @@ The authors used Claude (Anthropic), through the Claude Code tool (November 2026
 
 \end{thebibliography}
 
-\begin{IEEEbiographynophoto}{Sandanayakage Janindu Indira Sandanayaka}
+\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{figs/photo_sandanayaka.jpg}}]{Sandanayakage Janindu Indira Sandanayaka}
 is currently pursuing the B.Sc. degree in computer science at the Informatics Institute of Technology, Colombo, Sri Lanka, in collaboration with the University of Westminster, London, U.K., with expected graduation in 2027. Research interests include quantum machine learning, financial time-series forecasting, and the reproducible evaluation of machine learning claims.
-\end{IEEEbiographynophoto}
+\end{IEEEbiography}
+
+\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{figs/photo_aponso.jpg}}]{Achala Aponso}
+(Member, IEEE) received the B.Sc. (Hons.) degree in software engineering from the University of Westminster, U.K., in 2011, the M.Sc. degree in artificial intelligence from the University of Moratuwa, Sri Lanka, in 2018, and the Ph.D. degree from Edith Cowan University, Joondalup, WA, Australia, in 2026.
+
+He is currently a Sessional Academic with the School of Electrical Engineering, Computing and Mathematical Sciences, Curtin University, Bentley, WA, Australia, a Sessional Lecturer with Academies Australasia Polytechnic, Perth, WA, Australia, and a Facilitator with Kaplan Business School, Perth, WA, Australia. He was previously a Senior Lecturer and Level Coordinator with the Informatics Institute of Technology, Colombo, Sri Lanka, on University of Westminster and Robert Gordon University degree programs, and a Software Engineer with WSO2, Cambio Healthcare Systems, and Zone24x7. He has supervised undergraduate and postgraduate research projects in machine learning and data analytics, and his work has been published in international peer-reviewed venues.
+
+His research interests include personalized machine learning, multimodal affective computing, trustworthy and secure large language model systems, and AI-augmented software engineering. Dr. Aponso received the President's Award for Scientific Research Publication, and his early work was cited as prior art in two Nissan Motor Co. patents.
+\end{IEEEbiography}
+
+\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{figs/photo_edirisooriya.jpg}}]{Maninda Edirisooriya}
+received the B.Sc. Engineering (Hons.) degree in computer science and engineering in 2011 and the M.B.A. degree in management of technology in 2019, both from the University of Moratuwa, Sri Lanka.
+
+He is currently a Senior Lecturer with the IIT School of Computing, Informatics Institute of Technology, Colombo, Sri Lanka, where he teaches machine vision and applied artificial intelligence and supervises undergraduate research projects. He previously held teaching appointments at the University of Moratuwa in machine learning, deep learning, big data analytics, and related subjects. From 2011 to 2023, he held software engineering and technical leadership roles at WSO2 (now Choreo Labs), most recently as an Associate Technical Lead, where his work included an AI-powered customer support chatbot, deep learning-based sentiment analysis of enterprise support tickets, and large-scale distributed software systems.
+
+His research interests include trustworthy and explainable artificial intelligence, machine learning, deep learning, generative and agentic AI systems, natural language processing, computer vision, and conversational agents. His recent research covers policy-controlled conversational AI, explainable machine learning, and graph-based learning. He is an Associate Member of the Institution of Engineers, Sri Lanka (IESL), and a Corporate Life Member of the Radio Society of Sri Lanka (RSSL).
+\end{IEEEbiography}
+
 
 \EOD
 

@@ -6,8 +6,8 @@ Archived release v1.0: doi:10.5281/zenodo.24444166 (all versions: doi:10.5281/ze
 
 Code, pre-registrations, aggregate results and manuscript for the paper:
 
-> S. J. I. Sandanayaka, M. Edirisooriya, A. Aponso and A. Gammanpila, "Why Quantum Reservoirs Do Not Improve Intraday Commodity Volatility
-> Forecasts: A Memory Mismatch Confirmed in a Publicly Pre-Registered Held-Out Test" (manuscript, 2026).
+> S. J. I. Sandanayaka, A. Gammanpila, A. Aponso and M. Edirisooriya, "Memory Limits Quantum Reservoir Forecasts of Intraday
+> Commodity Volatility: Evidence From a Publicly Pre-Registered Held-Out Test" (manuscript, 2026).
 
 The held-out test on gold and silver was registered publicly on OSF before the data were bought:
 doi:10.17605/OSF.IO/YJ6W4. Its registration lists SHA-256 hashes of the scripts in this repository.
