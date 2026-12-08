@@ -192,7 +192,7 @@ Step & Analysis & Known when registered \\
 R_{A/B}=\frac{\sum_t (x_t-\hat{x}^A_t)^2}{\sum_t (x_t-\hat{x}^B_t)^2},
 \label{eq:ratio}
 \end{equation}
-which is below 1 when $A$ is better, with a 95\% interval from the Newey-West variance \cite{newey1987} of the loss difference using one day of lags. $p$-values are Holm-adjusted \cite{holm1979} within each registered family. Each comparison falls into one of four categories with a $\pm3\%$ band: \emph{meaningful edge} (adjusted $p<0.05$ and the whole interval below 0.97), \emph{detectable, below band} (interval below 1), \emph{detectably worse} (interval above 1), or \emph{no detectable difference}.
+which is below 1 when $A$ is better, with a 95\% interval from the Newey-West variance \cite{newey1987} of the loss difference using one day of lags. $p$-values are Holm-adjusted \cite{holm1979} within each registered family. Each comparison falls into one of four categories with a $\pm3\%$ band: \emph{meaningful edge} (adjusted $p<0.05$ and the whole interval below 0.97), \emph{detectable, below band} (interval below 1), \emph{detectably worse} (interval above 1), or \emph{no detectable difference}. Intervals are pointwise: they are not adjusted for the number of comparisons, so only the meaningful-edge category, which also requires the Holm-adjusted $p$-value, is a family-wise statement.
 
 \section{Mechanism and Positive-Control Methods}
 \label{sec:methods-mech}
@@ -322,7 +322,7 @@ Before the intraday study, we tested a different reservoir on daily copper, each
 
 Table~\ref{tab:earlier} gives the results. The reservoir does not beat its matched echo state network (1.015, Holm $p=0.67$) or HAR (0.990, inconclusive), and it is equivalent to tanh random features. An exact degree-2 trigonometric basis reproduces the one-layer reservoir (0.9999); deeper circuits gain 2\% over a degree-4 basis but no more than a random projection of the same size. Classical cosine features match the reservoir, although this control was designed after the tie was known. Removing the entangling gates changes the error by about 1\%. The trained quantum LSTM is 8.9\% worse than a classical LSTM of matched size (Holm $p=0.002$).
 
-No niche appears either. With 50 to 1,000 training days the tuned reservoir against the echo state network gives ratios from 0.961 to 1.018, none significant after Holm ($p\geq0.39$). In calm years the reservoir is 6\% worse than the echo state network (Holm $p=0.069$); in turbulent years the two are indistinguishable (0.998, interval 0.932 to 1.063). Adding lagged VIX, crude-oil and dollar-index variance as inputs makes the reservoir worse, not better (1.048 against a multivariate echo state network). Finally, we measured the 2024 test features of the tuned one-layer circuit on the \emph{ibm\_fez} processor (2000 shots, no error mitigation, one seed), keeping the readout trained on exact features. The QLIKE ratio of hardware to simulator is 1.0013 (interval 0.9926 to 1.0099, equivalent) with a mean absolute feature error of 0.030. This shallow circuit is robust to hardware noise, but robustness is not an advantage.
+No niche appears either. With 50 to 1,000 training days the tuned reservoir against the echo state network gives ratios from 0.961 to 1.018, none significant after Holm ($p\geq0.39$). In calm years the reservoir is 6\% worse than the echo state network (Holm $p=0.069$); in turbulent years the two are indistinguishable (0.998, interval 0.932 to 1.063). Adding lagged VIX, crude-oil and dollar-index variance as inputs makes the reservoir worse, not better (1.048 against a multivariate echo state network). Finally, we measured the 2024 test features of the tuned one-layer circuit on the \emph{ibm\_fez} processor in November 2026 (2000 shots; compiled with optimization level 3 and transpiler seed 1; default SamplerV2 settings, so no error mitigation, dynamical decoupling or twirling; one seed; the qubit layout and calibration data were not saved), keeping the readout trained on exact features. The QLIKE ratio of hardware to simulator is 1.0013 (interval 0.9926 to 1.0099, equivalent) with a mean absolute feature error of 0.030. This shallow circuit is robust to hardware noise, but robustness is not an advantage.
 
 \begin{table}[t]
 \caption{Earlier Registered Tests on Daily Copper, 2008--2024}
@@ -582,7 +582,7 @@ The lag probe sets a concrete target. At 5 minutes, 200 bins cover about 17 hour
 The same copper forecasts can be presented as a 20\% quantum advantage by choosing, after seeing test results, the loss, the test year, the frequency, the seeds and the quantum model. These choices appear in most published QML forecasting papers we coded. Claims of quantum advantage should state these choices in advance, compare against a strong linear benchmark and a same-memory classical reservoir, and, where possible, be confirmed on data that the authors have not examined.
 
 \subsection{Relation to the Companion Audit}
-The companion audit \cite{companion} examined one published claim on its authors' monthly data and found that robust superiority was not established once choices that coincide with the test period were made on validation data, although modest point gains remained. The present study reaches a consistent conclusion from the opposite direction: it starts from a sound protocol on new, high-frequency data, offers a measurable property of the models as the explanation for the absence of an edge, and tests that explanation on data the authors had not loaded. Together, the two studies suggest that the evidence for quantum advantage in volatility forecasting is weaker than the published claims imply.
+The companion audit \cite{companion} examined one published claim on its authors' monthly data and found that the published margin over HAR rests on inputs and reservoir instances that coincide with choices made on the test period, and on a HAR benchmark scored one month out of alignment; when inputs, instance and penalty were chosen on validation data, no comparison with ten classical controls favored the reservoir. The present study reaches a consistent conclusion from the opposite direction: it starts from a sound protocol on new, high-frequency data, offers a measurable property of the models as the explanation for the absence of an edge, and tests that explanation on data the authors had not loaded. Together, the two studies suggest that the evidence for quantum advantage in volatility forecasting is weaker than the published claims imply.
 
 \subsection{Practical Checklist}
 Table~\ref{tab:checklist} lists the checks we recommend for any claim that a quantum model forecasts financial time series better than classical ones, with the evidence from this study that motivates each.
@@ -601,6 +601,7 @@ Measure memory and the data's lag structure & 5--8 steps of memory against signa
 Fix loss, test period, seeds and model in advance & choosing them after seeing results gives up to 20\% \\
 Use several seeds & one seed reverses a 2.2\% deficit 13\% of the time \\
 Confirm on unseen data with public predictions & all three predictions held on gold and silver \\
+Rebuild the benchmark independently and check target alignment & the companion audit traced a published HAR loss to a one-period offset \cite{companion}; our rebuild matches to $10^{-14}$ \\
 \hline
 \end{tabular}
 \end{table}
@@ -616,7 +617,7 @@ The held-out assets are two metals from the same exchange; gold and silver had b
 On intraday copper volatility, two published quantum reservoir designs do not beat strong classical models or a 200-lag linear model, and the evidence points to the cause: their memory is far shorter than the lags at which the remaining signal lies. Three predictions derived from this result were registered publicly and all held on held-out gold and silver data. These results concern two small, noiselessly simulated designs and three metals; they do not show that no quantum reservoir can help. Evaluation choices made after seeing test results can still make the reservoirs look up to 20\% better, which is why such claims need fixed protocols, strong linear and same-memory baselines, and held-out confirmation. Future work should test quantum reservoirs whose memory is designed to reach long lags, for example with feedback or dissipation tuned to the data, and should test them on hardware.
 
 \section*{Data and Code Availability}
-The pre-registration of the held-out test, with SHA-256 hashes of every script, its addenda and its results, is public at doi:10.17605/OSF.IO/YJ6W4. Code, registration files with their hashes, and aggregate reports: \url{https://github.com/Janindu2204/qrc-commodity-memory}, archived as release v1.0 (commit 9b8cc8b) on Zenodo, doi: 10.5281/zenodo.24444166. The Databento market data are licensed and cannot be redistributed, and neither are forecasts derived from them; the repository includes scripts that rebuild every dataset from a licensed download. Daily series were downloaded from the Yahoo Finance chart interface.
+The pre-registration of the held-out test, with SHA-256 hashes of every script, its addenda and its results, is public at doi:10.17605/OSF.IO/YJ6W4. Code, registration files with their hashes, and aggregate reports: \url{https://github.com/Janindu2204/qrc-commodity-memory}, archived as release v1.0 (commit 9b8cc8b) on Zenodo, doi: 10.5281/zenodo.24444166. The Databento market data are licensed and cannot be redistributed, and neither are forecasts derived from them; the repository includes scripts that rebuild every dataset from a licensed download. Daily series were downloaded from the Yahoo Finance chart interface. IBM job identifiers: dbphkj44148s739ukgeg, dbphre8ou4as73ctmij0, dbphtv44148s739ul0eg and dbphue8qtr0c738eeor0 (main run) and dbphusk4148s739ul2og (repeat). The repository also contains the pipeline checks, a SHA-256 manifest of its code and reports, and a step-by-step guide for re-running them.
 
 \section*{Competing Interests}
 The authors declare no competing interests.
@@ -643,8 +644,10 @@ The authors declare no competing interests.
 
 \textit{Combination test (R3).} Each combination is $(1-w)\hat{x}^{\mathrm{LIN200}}+w\,\hat{x}^{Q}$ with $w\in\{0,0.05,\dots,1\}$ chosen by squared error on the previous test year; the margins are $\pm0.25\%$ at 5 minutes and $\pm0.5\%$ at 15 and 60 minutes, with 90\% Newey-West intervals.
 
+\textit{Pipeline checks.} A script in the repository (\texttt{check\_pipeline.py}) runs 29 plain checks on the intraday copper ladder, all of which pass. It rebuilds the 5-minute log realized variance from the raw one-minute bars (71,560 bins, maximum difference $4\times10^{-15}$); rebuilds the HAR benchmark of (\ref{eq:har}) independently from this description and matches the stored test bins, targets and forecasts in four blocks (maximum difference $1.4\times10^{-14}$), which confirms that each forecast is scored against the bin it targets; checks that input scaling uses training rows only, that the train-to-validation and validation-to-test gaps exceed 24 hours, that reservoir features, echo state network states and the benchmark forecast for a bin do not change when later bins are altered, and that the readout takes no test targets; compares the exact simulator with a dense seven-qubit density-matrix simulation; reproduces the test-bin counts of Table~\ref{tab:samples}; and checks the ratio interval against an independent Newey-West computation. Re-running the scoring scripts on the stored forecasts reproduces the archived reports of the copper ladder, the linear benchmark and the held-out test byte for byte. These checks were written and run by the analysis author and are not an independent replication.
+
 \section*{Acknowledgment}
-The authors used Claude (Anthropic), through the Claude Code tool (November 2026), as an assistant throughout this work. In line with IEEE policy on AI-generated content: it drafted the analysis and simulation code, the registration files and the figure scripts; it generated first drafts of the text of every section (Sections I--IX and the appendices), which the authors then revised; it assisted with literature searches and reference checks against Crossref and arXiv; and an instance of it performed the full-text coding of the 52 papers in Fig.~\ref{fig:prev}. All study design decisions, registrations and interpretations were reviewed and approved by the authors. The authors reviewed all code, results, references and text, and take full responsibility for the content of this article.
+The authors used Claude (Anthropic), through the Claude Code tool (November and December 2026), as an assistant throughout this work. In line with IEEE policy on AI-generated content: it drafted the analysis and simulation code, the registration files and the figure scripts; it generated first drafts of the text of every section (Sections I--IX and the appendices), which the authors then revised; it wrote and ran the pipeline checks of Appendix~\ref{app:methods}; it assisted with literature searches and reference checks against Crossref and arXiv; and an instance of it performed the full-text coding of the 52 papers in Fig.~\ref{fig:prev}. All study design decisions, registrations and interpretations were reviewed and approved by the authors. The authors reviewed all code, results, references and text, and take full responsibility for the content of this article.
 
 \begin{thebibliography}{00}
 
@@ -668,7 +671,7 @@ The authors used Claude (Anthropic), through the Claude Code tool (November 2026
 
 \bibitem{domingo2026}L. Domingo, M. Grande, G. Carlo, F. Borondo, and J. Borondo, ``Optimal quantum reservoir computing for market forecasting: An application to fight food price crises,'' \emph{Eng. Appl. Artif. Intell.}, vol. 182, 2026, Art. no. 115854, doi: 10.1016/j.engappai.2026.115854.
 
-\bibitem{companion}S. J. I. Sandanayaka, A. Gammanpila, A. Aponso, and M. Edirisooriya, ``Auditing quantum reservoir computing for realized volatility forecasting,'' manuscript, 2026. Code and data: doi: 10.5281/zenodo.24644688.
+\bibitem{companion}S. J. I. Sandanayaka, A. Gammanpila, A. Aponso, and M. Edirisooriya, ``Auditing quantum reservoir computing for realized volatility forecasting,'' manuscript, 2026. Code and data: doi: 10.5281/zenodo.24971161.
 
 \bibitem{martinezpena2023}R. Mart\'inez-Pe\~na and J.-P. Ortega, ``Quantum reservoir computing in finite dimensions,'' \emph{Phys. Rev. E}, vol. 107, no. 3, 2023, Art. no. 035306, doi: 10.1103/PhysRevE.107.035306.
 
@@ -682,7 +685,7 @@ The authors used Claude (Anthropic), through the Claude Code tool (November 2026
 
 \bibitem{shen2026}J. Shen, ``Quantum kernels and the cross-section of stock returns: Anatomy of a vanishing advantage,'' 2026, \emph{arXiv:2607.20168 [q-fin.PR]}.
 
-\bibitem{islam2026}M. R. Islam, ``Benchmarking quantum machine learning for power-system attack detection: Evaluation choices decide the outcome before the models do,'' 2026, \emph{arXiv:2608.15617 [cs.LG]}.
+\bibitem{islam2026}M. R. Islam, ``Benchmarking quantum machine learning for power-system attack detection: Evaluation choices can decide the outcome,'' 2026, \emph{arXiv:2608.15617 [cs.LG]}.
 
 \bibitem{bouthillier2021}X. Bouthillier \emph{et al.}, ``Accounting for variance in machine learning benchmarks,'' in \emph{Proc. Mach. Learn. Syst.}, 2021, \emph{arXiv:2103.03098 [cs.LG]}.
 
@@ -706,7 +709,7 @@ The authors used Claude (Anthropic), through the Claude Code tool (November 2026
 
 \bibitem{newey1987}W. K. Newey and K. D. West, ``A simple, positive semi-definite, heteroskedasticity and autocorrelation consistent covariance matrix,'' \emph{Econometrica}, vol. 55, no. 3, pp. 703--708, 1987, doi: 10.2307/1913610.
 
-\bibitem{holm1979}S. Holm, ``A simple sequentially rejective multiple test procedure,'' \emph{Scand. J. Statist.}, vol. 6, no. 2, pp. 65--70, 1979, doi: 10.2307/4615733.
+\bibitem{holm1979}S. Holm, ``A simple sequentially rejective multiple test procedure,'' \emph{Scand. J. Statist.}, vol. 6, no. 2, pp. 65--70, 1979. [Online]. Available: \url{https://www.jstor.org/stable/4615733}
 
 \bibitem{chen2020}S. Y.-C. Chen, S. Yoo, and Y.-L. L. Fang, ``Quantum long short-term memory,'' 2020, \emph{arXiv:2009.01783 [quant-ph]}.
 

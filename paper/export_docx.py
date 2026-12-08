@@ -203,6 +203,7 @@ for t in D.tables:
     if cap is not None:
         lab = docx.text.paragraph.Paragraph(cap, D._body).insert_paragraph_before(f"TABLE {ROMAN[tno - 1]}", style=D.styles["Table Title"])
         lab.alignment = 1; docx.text.paragraph.Paragraph(cap, D._body).alignment = 1
+        lab.paragraph_format.keep_with_next = True; docx.text.paragraph.Paragraph(cap, D._body).paragraph_format.keep_with_next = True
 # tables: one column wide, fixed layout, thin grid, 7.5 pt
 COLW = 4810
 for t in D.tables:
@@ -226,6 +227,17 @@ for t in D.tables:
                 cp.style = D.styles["Normal"]; cp.paragraph_format.space_before = Pt(0); cp.paragraph_format.space_after = Pt(0)
                 for r in cp.runs:
                     r.font.size = Pt(7.5)
+    # keep each table on one page where it fits; where it cannot, repeat the header row(s) and never split a row
+    spans = any(tc.tcPr is not None and tc.tcPr.find(qn("w:gridSpan")) is not None for tc in t.rows[0]._tr.tc_lst)
+    for i, row in enumerate(t.rows):
+        trPr = row._tr.get_or_add_trPr()
+        trPr.append(trPr.makeelement(qn("w:cantSplit"), {}))
+        if i == 0 or (i == 1 and spans):
+            trPr.append(trPr.makeelement(qn("w:tblHeader"), {}))
+        if i < len(t.rows) - 1:
+            for c in row.cells:
+                for cp in c.paragraphs:
+                    cp.paragraph_format.keep_with_next = True
 # images: one column wide
 for shp in D.inline_shapes:
     ratio = shp.height / shp.width

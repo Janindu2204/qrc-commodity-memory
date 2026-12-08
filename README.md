@@ -65,6 +65,27 @@ All hashes are local: apart from the OSF registration, no registration has an in
 3. Each registration names its run and report scripts and job lists; the `run_*.sh` files run them in order. A fresh run
    writes prediction arrays to `notebooks/qlstm_copper/long_preds_*` (ignored by git).
 
+## Pipeline checks and clean re-run
+
+`notebooks/qlstm_copper/check_pipeline.py` runs 29 plain checks (not a registered file). Without the licensed data only the five
+data-free checks run (simulator against a dense density matrix, chronology of the reservoirs, readout blind to test targets, Newey-West
+interval). With the data and the stored forecasts it also rebuilds the 5-minute realized variance from raw one-minute bars, rebuilds the
+HAR benchmark independently and matches the stored test bins, targets and forecasts, and checks train-only scaling, the 24-hour gaps,
+benchmark chronology and the test-bin counts of Table I. Expected output: 29 lines starting `PASS`, exit code 0.
+
+Clean re-run checklist (from a fresh clone):
+
+1. `uv venv -p 3.12 && uv pip install -r requirements.txt` (or `pip` in a new virtual environment).
+2. `./verify_registrations.sh` (the exceptions listed above are expected).
+3. `sha256sum -c MANIFEST.sha256` from the repository root: every committed code, registration and report file.
+4. Rebuild the data (`data/README.md`), then run the registered jobs for the copper ladder (`dom*_jobs_*.txt`).
+5. `cd notebooks/qlstm_copper && python check_pipeline.py`: 29 `PASS`.
+6. `python dom_report.py rolling > /tmp/r.txt && cmp /tmp/r.txt dom_report_rolling.txt` (same for `heldout`, `lin_report.py`,
+   `gs_report.py`): the printed reports should be byte-identical. The CSV files can differ in the last floating-point digit
+   (we saw at most 1.2e-13).
+
+The checks and the byte-identical regeneration were run on 8 December 2026 by the analysis author; this is not an independent replication.
+
 ## Data licences
 
 No market data are redistributed. The minute-level COMEX copper, gold and silver bars are licensed from Databento and may not
