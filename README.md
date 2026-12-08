@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/1467702665.svg)](https://doi.org/10.5281/zenodo.24444165)
 
-Archived release v1.0: doi:10.5281/zenodo.24444166 (all versions: doi:10.5281/zenodo.24444165).
+Archived releases: v1.1 doi:10.5281/zenodo.24971420 (current, adds the pipeline checks, manifest and re-run checklist); v1.0 doi:10.5281/zenodo.24444166 (all versions: doi:10.5281/zenodo.24444165).
 
 Code, pre-registrations, aggregate results and manuscript for the paper:
 
